@@ -1,0 +1,72 @@
+<div class="u-container">
+  <style>
+    .u-container { font-family: 'Segoe UI', Arial; max-width: 800px; margin: auto; background: #fdfdfd; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+    .u-header { background: #2980b9; color: white; padding: 25px; text-align: center; }
+    .u-instr { background: #ebf5fb; padding: 15px; border-bottom: 1px solid #eee; font-size: 0.9em; border-left: 5px solid #2980b9; margin: 10px; }
+    .u-content { padding: 20px; }
+    .u-pregunta { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+    .u-opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .u-btn { padding: 10px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; background: white; text-align: left; }
+    .u-btn.selected { border-color: #2980b9; background: #e1f5fe; }
+    .u-btn.correct { background: #d4edda !important; border-color: #28a745 !important; }
+    .u-btn.wrong { background: #f8d7da !important; border-color: #dc3545 !important; }
+    .u-verificar { background: #2980b9; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+    .u-feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: bold; }
+  </style>
+
+  <div class="u-header">
+    <h2>Unidad 4: Región Interandina (Sierra)</h2>
+    <p>Geografía del Ecuador - Licencia Tipo E</p>
+  </div>
+
+  <div class="u-instr">
+    <strong>Instrucciones:</strong> Analiza las preguntas sobre el relieve y vialidad de la Sierra.
+  </div>
+
+  <div class="u-content">
+    <div class="u-pregunta" id="u4q1">
+      <p><strong>1. ¿Qué eje vial atraviesa toda la Sierra desde Rumichaca hasta Macará?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU4(this,'u4q1','A')">A) E35 Troncal de la Sierra (Panamericana)</button>
+        <button class="u-btn" onclick="selU4(this,'u4q1','B')">B) E25 Troncal de la Costa</button>
+      </div>
+      <div class="u-feedback" id="fbu4q1"></div>
+      <button class="u-verificar" onclick="verU4('u4q1','A','Es la arteria vial principal que une las provincias andinas.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u4q2">
+      <p><strong>2. ¿Qué fenómeno geográfico es un riesgo constante para el transporte en la Sierra?</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU4(this,'u4q2','B')">A) Tsunamis</button>
+        <button class="u-btn" onclick="selU4(this,'u4q2','B')">B) Deslaves y derrumbes por lluvias</button>
+      </div>
+      <div class="u-feedback" id="fbu4q2"></div>
+      <button class="u-verificar" onclick="verU4('u4q2','B','El relieve montañoso y la lluvia provocan cierres viales frecuentes.')">Verificar</button>
+    </div>
+
+    <div class="u-pregunta" id="u4q3">
+      <p><strong>3. Es el volcán activo más alto del mundo ubicado en la Sierra centro:</strong></p>
+      <div class="u-opciones">
+        <button class="u-btn" onclick="selU4(this,'u4q3','A')">A) Cotopaxi</button>
+        <button class="u-btn" onclick="selU4(this,'u4q3','B')">B) Pichincha</button>
+        <button class="u-btn" onclick="selU4(this,'u4q3','C')">C) Tungurahua</button>
+      </div>
+      <div class="u-feedback" id="fbu4q3"></div>
+      <button class="u-verificar" onclick="verU4('u4q3','A','El Cotopaxi mide 5.897 metros y es de gran importancia turística.')">Verificar</button>
+    </div>
+  </div>
+
+  <script>
+    var resU4 = {}; var doneU4 = {};
+    function selU4(el, q, l){ if(doneU4[q]) return; resU4[q]=l; el.parentNode.querySelectorAll('.u-btn').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
+    function verU4(q, c, f){
+      if(doneU4[q] || !resU4[q]) return; doneU4[q]=true;
+      var p = document.getElementById(q); var fb = document.getElementById('fb'+q);
+      p.querySelectorAll('.u-btn').forEach(b=>{
+        if(b.innerText.startsWith(c)) b.classList.add('correct');
+        else if(b.innerText.startsWith(resU4[q])) b.classList.add('wrong');
+      });
+      fb.style.display = 'block'; fb.innerHTML = (resU4[q]==c ? '✅ Correcto. ' : '❌ Incorrecto. ') + f;
+    }
+  </script>
+</div>
